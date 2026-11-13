@@ -236,6 +236,7 @@ function ProductFiltersClient({
               title="Category"
               name="category"
               value={initialParams.category}
+              currentParams={initialParams}
               options={[{ slug: "", name: "All" }, ...filterOptions.categories]}
             />
 
@@ -243,6 +244,7 @@ function ProductFiltersClient({
               title="Brand"
               name="brand"
               value={initialParams.brand}
+              currentParams={initialParams}
               options={[{ slug: "", name: "All" }, ...filterOptions.brands]}
             />
 
@@ -250,6 +252,7 @@ function ProductFiltersClient({
               title="Platform"
               name="platform"
               value={initialParams.platform}
+              currentParams={initialParams}
               options={[{ slug: "", name: "All" }, ...filterOptions.platforms]}
             />
 
@@ -257,6 +260,7 @@ function ProductFiltersClient({
               title="Sort By"
               name="sortBy"
               value={initialParams.sortBy || "newest"}
+              currentParams={initialParams}
               options={[
                 { slug: "newest", name: "Newest" },
                 { slug: "price_asc", name: "Price: Low to High" },
@@ -318,14 +322,19 @@ function FilterSection({
   name,
   value,
   options,
+  currentParams,
 }: {
   title: string;
   name: string;
   value: string | undefined;
   options: { slug: string; name: string }[];
+  currentParams: Record<string, string | undefined>;
 }) {
   const buildHref = (val: string) => {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams();
+    Object.entries(currentParams).forEach(([k, v]) => {
+      if (v && k !== "page") params.set(k, v);
+    });
     params.delete("page");
     if (val) params.set(name, val);
     else params.delete(name);

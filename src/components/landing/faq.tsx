@@ -5,7 +5,7 @@ import { useState } from "react";
 const faqs = [
   {
     question: "How accurate are the size recommendations?",
-    answer: "Recommendations are based on your body measurements compared to each brand's published size chart, adjusted for ease allowance, fabric stretch, garment cut, and your fit preference. Confidence levels (High/Medium/Low/Insufficient) indicate reliability. We never guess — if data is insufficient, we tell you.",
+    answer: "Recommendations are based on your body measurements compared to each brand&apos;s published size chart, adjusted for ease allowance, fabric stretch, garment cut, and your fit preference. Confidence levels (High/Medium/Low/Insufficient) indicate reliability. We never guess — if data is insufficient, we tell you.",
   },
   {
     question: "What measurements do I need to provide?",
@@ -17,15 +17,15 @@ const faqs = [
   },
   {
     question: "How do fit preferences (Slim/Regular/Relaxed/Oversized) work?",
-    answer: "Each category has per-measurement ease adjustments. For example, 'Oversized' adds +6cm to chest for T-shirts but 0cm to inseam for jeans. Adjustments are category-specific, not universal.",
+    answer: "Each category has per-measurement ease adjustments. For example, &apos;Oversized&apos; adds +6cm to chest for T-shirts but 0cm to inseam for jeans. Adjustments are category-specific, not universal.",
   },
   {
-    question: "What does 'Insufficient data' mean?",
-    answer: "It means either you're missing required body measurements for that category, or the product's size chart lacks critical garment measurements. We won't generate a false recommendation — we'll tell you exactly what's missing.",
+    question: "What does &apos;Insufficient data&apos; mean?",
+    answer: "It means either you&apos;re missing required body measurements for that category, or the product&apos;s size chart lacks critical garment measurements. We won&apos;t generate a false recommendation — we&apos;ll tell you exactly what&apos;s missing.",
   },
   {
     question: "Are my measurements private?",
-    answer: "Yes. Your body profile is protected by row-level security in PostgreSQL. Only you can read or update your data. Service-role keys are server-only and never exposed to the browser. We don't store body photos.",
+    answer: "Yes. Your body profile is protected by row-level security in PostgreSQL. Only you can read or update your data. Service-role keys are server-only and never exposed to the browser. We don&apos;t store body photos.",
   },
   {
     question: "Do you integrate with Amazon, Flipkart, Myntra, AJIO directly?",
@@ -52,7 +52,7 @@ export function FAQ() {
     <section className="bg-canvas section-gap">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="font-display uppercase text-3xl md:text-4xl lg:text-5xl font-normal text-ink tracking-tight mb-4">
+          <h2 className="font-display uppercase text-[32px] md:text-[32px] leading-[1.2] font-medium text-ink tracking-tight mb-4">
             Frequently Asked Questions
           </h2>
           <p className="text-body-md text-mute max-w-2xl mx-auto">
@@ -69,8 +69,8 @@ export function FAQ() {
               open={openIndex === index}
               onToggle={() => setOpenIndex(openIndex === index ? null : index)}
             >
-              <summary className="flex items-center justify-between px-xl py-xl bg-canvas cursor-pointer list-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 transition-colors">
-                <h3 className="font-display uppercase text-heading-md font-normal text-ink pr-8">
+              <summary className="flex items-center justify-between px-0 py-[24px] bg-canvas cursor-pointer list-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 border-b border-hairline transition-colors">
+                <h3 className="font-body-strong text-ink pr-8">
                   {faq.question}
                 </h3>
                 <svg
@@ -83,7 +83,7 @@ export function FAQ() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </summary>
-              <div className="px-xl pb-xl animate-fade-in border-t border-hairline">
+              <div className="px-0 pb-[24px] animate-fade-in border-t border-hairline">
                 <p className="text-body-md text-charcoal leading-relaxed">
                   {faq.answer}
                 </p>

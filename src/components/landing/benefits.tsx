@@ -38,7 +38,7 @@ export function Benefits() {
     <section className="bg-canvas section-gap">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-          <h2 className="font-display uppercase text-3xl md:text-4xl lg:text-5xl font-normal text-ink tracking-tight mb-4">
+          <h2 className="font-display uppercase text-[32px] md:text-[32px] leading-[1.2] font-medium text-ink tracking-tight mb-4">
             Why Choose YourFit
           </h2>
           <p className="text-body-md text-mute max-w-2xl mx-auto">
@@ -50,11 +50,11 @@ export function Benefits() {
           {benefits.map((benefit, index) => (
             <article
               key={benefit.title}
-              className="group p-6 md:p-8 bg-canvas rounded-none animate-slide-up"
+              className="p-6 md:p-8 bg-canvas rounded-none animate-slide-up"
               style={{ animationDelay: `${index * 80}ms` }}
             >
-              {/* Icon Circle - Nike Style */}
-              <div className="mb-5 md:mb-6 w-14 h-14 md:w-16 md:h-16 rounded-full bg-soft-cloud flex items-center justify-center text-ink group-hover:bg-ink group-hover:text-on-primary transition-colors duration-300">
+              {/* Icon Circle */}
+              <div className="mb-5 md:mb-6 w-14 h-14 md:w-16 md:h-16 rounded-full bg-soft-cloud flex items-center justify-center text-ink">
                 {benefit.icon === "repeat" && (
                   <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -88,7 +88,7 @@ export function Benefits() {
                 )}
               </div>
 
-              <h3 className="font-display uppercase text-lg md:text-xl font-normal text-ink mb-3 md:mb-4">
+              <h3 className="font-display uppercase text-[24px] md:text-[24px] leading-[1.2] font-medium text-ink mb-3 md:mb-4">
                 {benefit.title}
               </h3>
               <p className="text-body-md text-charcoal leading-relaxed">

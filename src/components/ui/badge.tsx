@@ -17,7 +17,7 @@ export const Badge = ({
   ...props
 }: BadgeProps) => {
   const variants = {
-    default: "bg-canvas text-ink",
+    default: "bg-canvas text-ink border border-hairline rounded-[30px]",
     success: "bg-success-light text-success",
     warning: "bg-warning-light text-warning",
     error: "bg-error-light text-error",
@@ -32,13 +32,13 @@ export const Badge = ({
   };
 
   return (
-    <span
-      className={cn(
-        "inline-flex items-center font-medium rounded-full",
-        variants[variant],
-        sizes[size],
-        className
-      )}
+      <span
+        className={cn(
+          "inline-flex items-center font-medium",
+          variants[variant],
+          sizes[size],
+          className
+        )}
       {...props}
     >
       {dot && <span className={cn("w-1.5 h-1.5 rounded-full", variant === "outline" && "bg-neutral-400")} />}

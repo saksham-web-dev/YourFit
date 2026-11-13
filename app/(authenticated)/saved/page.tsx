@@ -144,6 +144,7 @@ function SavedLoading() {
 export default function SavedPage() {
   const [savedProducts, setSavedProducts] = useState<SavedItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const loadSaved = async () => {
@@ -151,9 +152,13 @@ export default function SavedPage() {
         const result = await getSavedProductsAction();
         if (result.savedProducts) {
           setSavedProducts(result.savedProducts as SavedItem[]);
+          setError(null);
+        } else if (result.error) {
+          setError(result.error);
         }
-      } catch {
-        // Ignore load errors
+      } catch (err) {
+        setError("Failed to load saved products. Please try again.");
+        console.error("Saved products load error:", err);
       } finally {
         setLoading(false);
       }
@@ -162,6 +167,36 @@ export default function SavedPage() {
   }, []);
 
   if (loading) return <SavedLoading />;
+
+  if (error) {
+    return (
+      <div className="max-w-4xl mx-auto space-y-8 section-gap-top">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 md:mb-12">
+          <div>
+            <h1 className="font-display uppercase text-3xl md:text-4xl font-normal text-ink mb-2">
+              Saved Products
+            </h1>
+            <p className="text-body-md text-mute">Something went wrong</p>
+          </div>
+          <Link href="/products">
+            <button className="rounded-full h-12 px-8 text-button-md font-medium bg-ink text-on-primary hover:bg-ink/90 active:scale-[0.95] active:opacity-50 transition-all duration-150">
+              Continue Shopping
+            </button>
+          </Link>
+        </div>
+        <div className="text-center py-12 md:py-16">
+          <div className="p-4 bg-error-light border border-error/20 rounded-xl text-error text-sm inline-block mx-auto">
+            {error}
+          </div>
+          <Link href="/products" className="mt-6 inline-block">
+            <button className="rounded-full h-12 px-8 text-button-md font-medium bg-ink text-on-primary hover:bg-ink/90 active:scale-[0.95] active:opacity-50 transition-all duration-150">
+              Browse Products
+            </button>
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 section-gap-top">

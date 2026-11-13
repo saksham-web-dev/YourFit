@@ -30,7 +30,6 @@ export const Card = ({
   return (
     <div
       className={cn(
-        "rounded-xl transition-shadow duration-200",
         variants[variant],
         paddings[padding],
         className

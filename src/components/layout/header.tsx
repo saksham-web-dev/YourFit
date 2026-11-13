@@ -24,10 +24,10 @@ export function Header() {
       {/* Utility Bar - Nike Style */}
       <div className="bg-soft-cloud text-ink text-caption-sm h-9 flex items-center justify-end px-4 md:px-6 lg:px-8 hidden md:block" role="banner" aria-label="Utility navigation">
         <div className="flex items-center gap-6 font-medium">
-          <Link href="/stores" className="hover:text-ink transition-colors">Find a Store</Link>
-          <Link href="/help" className="hover:text-ink transition-colors">Help</Link>
-          <Link href="/auth/signup" className="hover:text-ink transition-colors">Join Us</Link>
-          <Link href="/auth/login" className="hover:text-ink transition-colors">Sign In</Link>
+          <Link href="/stores" className="text-ink">Find a Store</Link>
+          <Link href="/help" className="text-ink">Help</Link>
+          <Link href="/auth/signup" className="text-ink">Join Us</Link>
+          <Link href="/auth/login" className="text-ink">Sign In</Link>
         </div>
       </div>
 
@@ -40,7 +40,7 @@ export function Header() {
               <svg className="w-8 h-8 text-ink" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              <span className="font-display text-xl md:text-2xl font-medium text-ink">YourFit</span>
+              <span className="font-display text-[20px] md:text-[24px] font-medium text-ink">YourFit</span>
             </Link>
 
             {/* Desktop Navigation */}
@@ -49,7 +49,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="text-body-strong text-mute hover:text-ink transition-colors px-3 py-2 relative after:absolute after:bottom-0 after:left-1/2 after:w-0 after:h-0.5 after:bg-ink after:transition-all hover:after:w-full hover:after:left-0"
+                  className="font-body-strong text-mute px-3 py-2 border-b-2 border-transparent"
                 >
                   {link.label}
                 </Link>
@@ -65,10 +65,10 @@ export function Header() {
                     type="search"
                     name="search"
                     placeholder="Search products..."
-                    className="search-pill pr-10 pl-4 text-caption-md"
+                    className="search-pill pr-10 pl-4"
                     aria-label="Search products"
                   />
-                  <button type="submit" className="absolute right-3 top-1/2 -translate-y-1/2 text-mute hover:text-ink transition-colors" aria-label="Search">
+                  <button type="submit" className="absolute right-3 top-1/2 -translate-y-1/2 text-mute" aria-label="Search">
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
@@ -108,7 +108,7 @@ export function Header() {
                   </div>
                 ) : (
                   <div>
-                    <Link href="/auth/login" className="text-body-strong text-mute hover:text-ink transition-colors px-3 py-2">
+                    <Link href="/auth/login" className="font-body-strong text-mute px-3 py-2">
                       Sign In
                     </Link>
                     <Link href="/auth/signup" className="btn-primary text-button-sm py-2 px-4 h-10">
@@ -173,13 +173,13 @@ export function Header() {
             aria-hidden="true"
           />
           {/* Drawer */}
-          <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-canvas shadow-xl transform transition-transform duration-300 ease-out translate-x-0">
+          <div className="fixed inset-y-0 right-0 w-full max-w-sm bg-canvas transform transition-transform duration-300 ease-out translate-x-0">
             <div className="flex items-center justify-between h-16 px-4 border-b border-hairline">
               <Link href="/" className="flex items-center gap-2" aria-label="YourFit Home">
                 <svg className="w-8 h-8 text-ink" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
-                <span className="font-display text-xl font-medium text-ink">YourFit</span>
+                <span className="font-display text-[20px] font-medium text-ink">YourFit</span>
               </Link>
               <button
                 onClick={() => setMobileMenuOpen(false)}
@@ -206,7 +206,7 @@ export function Header() {
                   </div>
                 ) : (
                   <div className="flex flex-col gap-2">
-                    <Link href="/auth/login" className="text-body-strong text-mute hover:text-ink px-2 py-3">Sign In</Link>
+                    <Link href="/auth/login" className="font-body-strong text-mute px-2 py-3">Sign In</Link>
                     <Link href="/auth/signup" className="btn-primary w-full">Get Started</Link>
                   </div>
                 )}
@@ -218,7 +218,7 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block px-2 py-3 text-body-strong text-mute hover:text-ink hover:bg-soft-cloud rounded-none transition-colors"
+                    className="block px-2 py-3 font-body-strong text-mute"
                   >
                     {link.label}
                   </Link>
@@ -227,19 +227,19 @@ export function Header() {
 
               {user && (
                 <div className="pt-6 border-t border-hairline space-y-1">
-                  <Link href="/profile/measurements" onClick={() => setMobileMenuOpen(false)} className="block px-2 py-3 text-body-strong text-mute hover:text-ink hover:bg-soft-cloud">
+                  <Link href="/profile/measurements" onClick={() => setMobileMenuOpen(false)} className="block px-2 py-3 font-body-strong text-mute">
                     My Measurements
                   </Link>
-                  <Link href="/profile/preferences" onClick={() => setMobileMenuOpen(false)} className="block px-2 py-3 text-body-strong text-mute hover:text-ink hover:bg-soft-cloud">
+                  <Link href="/profile/preferences" onClick={() => setMobileMenuOpen(false)} className="block px-2 py-3 font-body-strong text-mute">
                     Fit Preferences
                   </Link>
-                  <Link href="/saved" onClick={() => setMobileMenuOpen(false)} className="block px-2 py-3 text-body-strong text-mute hover:text-ink hover:bg-soft-cloud">
+                  <Link href="/saved" onClick={() => setMobileMenuOpen(false)} className="block px-2 py-3 font-body-strong text-mute">
                     Saved Items
                   </Link>
-                  <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)} className="block px-2 py-3 text-body-strong text-mute hover:text-ink hover:bg-soft-cloud">
+                  <Link href="/dashboard" onClick={() => setMobileMenuOpen(false)} className="block px-2 py-3 font-body-strong text-mute">
                     Dashboard
                   </Link>
-                  <Link href="/auth/logout" onClick={() => setMobileMenuOpen(false)} className="block px-2 py-3 text-body-strong text-error hover:bg-error-light">
+                  <Link href="/auth/logout" onClick={() => setMobileMenuOpen(false)} className="block px-2 py-3 font-body-strong text-mute">
                     Sign Out
                   </Link>
                 </div>

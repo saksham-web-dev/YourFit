@@ -32,7 +32,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               ref={ref}
               id={inputId}
               className={cn(
-                "w-full bg-soft-cloud border border-hairline rounded-md text-ink placeholder-mute transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ink focus:border-transparent disabled:bg-neutral-100 disabled:text-neutral-500 disabled:cursor-not-allowed error:border-sale error:focus:ring-sale",
+                "w-full bg-soft-cloud rounded-[24px] text-ink placeholder-mute transition-all duration-200 focus:outline-none focus-visible:bg-canvas focus-visible:border-2 focus-visible:border-ink focus-visible:shadow-[0_0_0_12px_#f5f5f5] disabled:bg-neutral-100 disabled:text-neutral-500 disabled:cursor-not-allowed error:border-sale error:focus:border-sale",
                 leadingIcon ? "pl-10" : "pl-4",
                 trailingIcon ? "pr-10" : "pr-4",
                 "py-2 text-base h-10",
