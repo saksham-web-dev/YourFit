@@ -1,0 +1,497 @@
+@import "tailwindcss";
+
+@theme {
+  /* Nike Color Palette */
+  --color-ink: #111111;
+  --color-on-primary: #ffffff;
+  --color-canvas: #ffffff;
+  --color-soft-cloud: #f5f5f5;
+  --color-charcoal: #39393b;
+  --color-ash: #4b4b4d;
+  --color-mute: #707072;
+  --color-stone: #9e9ea0;
+  --color-hairline: #cacacb;
+  --color-hairline-soft: #e5e5e5;
+  --color-sale: #d30005;
+  --color-sale-deep: #780700;
+  --color-success: #007d48;
+  --color-success-bright: #1eaa52;
+  --color-info: #1151ff;
+  --color-info-deep: #0034e3;
+  --color-warning: #f59e0b;
+  --color-warning-light: #fef3c7;
+  --color-error: #ef4444;
+  --color-error-light: #fee2e2;
+  --color-success-light: #dcfce7;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-500: #737373;
+
+  /* Nike Spacing Scale (8px base) */
+  --space-xxs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 18px;
+  --space-xl: 24px;
+  --space-xxl: 30px;
+  --space-section: 48px;
+
+  /* Nike Border Radius Scale */
+  --radius-none: 0px;
+  --radius-sm: 18px;
+  --radius-md: 24px;
+  --radius-lg: 30px;
+  --radius-full: 9999px;
+
+  /* Nike Typography - Font Families */
+  --font-display: "Bebas Neue", "Helvetica Now Display", "Inter", sans-serif;
+  --font-sans: "Inter", "Helvetica Now Text", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Nike Typography Scale */
+  --text-display-campaign: 96px;
+  --text-display-campaign--line-height: 0.9;
+  --text-display-campaign--font-weight: 500;
+  --text-display-campaign--letter-spacing: 0;
+  --text-display-campaign--text-transform: uppercase;
+
+  --text-heading-xl: 32px;
+  --text-heading-xl--line-height: 1.2;
+  --text-heading-xl--font-weight: 500;
+
+  --text-heading-lg: 24px;
+  --text-heading-lg--line-height: 1.2;
+  --text-heading-lg--font-weight: 500;
+
+  --text-heading-md: 16px;
+  --text-heading-md--line-height: 1.75;
+  --text-heading-md--font-weight: 500;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.5;
+  --text-body-md--font-weight: 400;
+
+  --text-body-strong: 16px;
+  --text-body-strong--line-height: 1.5;
+  --text-body-strong--font-weight: 500;
+
+  --text-button-lg: 24px;
+  --text-button-lg--line-height: 1.2;
+  --text-button-lg--font-weight: 500;
+
+  --text-button-md: 16px;
+  --text-button-md--line-height: 1.5;
+  --text-button-md--font-weight: 500;
+
+  --text-button-sm: 14px;
+  --text-button-sm--line-height: 1.5;
+  --text-button-sm--font-weight: 500;
+
+  --text-link-md: 16px;
+  --text-link-md--line-height: 1.75;
+  --text-link-md--font-weight: 500;
+
+  --text-caption-md: 14px;
+  --text-caption-md--line-height: 1.5;
+  --text-caption-md--font-weight: 500;
+
+  --text-caption-sm: 12px;
+  --text-caption-sm--line-height: 1.5;
+  --text-caption-sm--font-weight: 500;
+
+  --text-utility-xs: 9px;
+  --text-utility-xs--line-height: 1.75;
+  --text-utility-xs--font-weight: 500;
+
+  /* Nike Breakpoints */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /* Nike Shadows - Only Hairline */
+  --shadow-hairline: inset 0 -1px 0 #e5e5e5;
+  --shadow-hairline-divider: 1px solid #cacacb;
+}
+
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #111111;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  h1 { font-size: 96px; line-height: 0.9; }
+  h2 { font-size: 32px; line-height: 1.2; }
+  h3 { font-size: 24px; line-height: 1.2; }
+  h4 { font-size: 16px; line-height: 1.75; }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 64px; }
+    h2 { font-size: 28px; }
+    h3 { font-size: 22px; }
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 48px; }
+  }
+}
+
+/* Nike Component Classes - Plain CSS using design tokens */
+.btn-primary {
+  border-radius: var(--radius-full);
+  height: 48px;
+  padding: 0 32px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  background-color: var(--color-ink);
+  color: var(--color-on-primary);
+  transition: all 150ms;
+}
+
+.btn-primary:hover {
+  background-color: #1a1a1a;
+}
+
+.btn-primary:active {
+  transform: scale(0.95);
+  opacity: 0.5;
+}
+
+.btn-secondary {
+  border-radius: var(--radius-full);
+  height: 48px;
+  padding: 0 32px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  background-color: var(--color-soft-cloud);
+  color: var(--color-ink);
+  transition: background-color 150ms;
+}
+
+.btn-secondary:hover {
+  background-color: #e8e8e8;
+}
+
+.btn-outline-on-image {
+  border-radius: var(--radius-full);
+  height: 40px;
+  padding: 0 24px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.btn-outline-on-image:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.btn-icon-circular {
+  border-radius: var(--radius-full);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-soft-cloud);
+  color: var(--color-ink);
+  transition: background-color 150ms;
+}
+
+.btn-icon-circular:hover {
+  background-color: #e8e8e8;
+}
+
+.search-pill {
+  width: 100%;
+  height: 40px;
+  background-color: var(--color-soft-cloud);
+  color: var(--color-ink);
+  border-radius: var(--radius-md);
+  padding: 0 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  transition: all 150ms;
+}
+
+.search-pill::placeholder {
+  color: var(--color-mute);
+}
+
+.search-pill:focus {
+  outline: none;
+  background-color: var(--color-canvas);
+  box-shadow: 0 0 0 2px var(--color-ink), 0 0 0 4px var(--color-soft-cloud);
+}
+
+.filter-chip {
+  border-radius: var(--radius-full);
+  padding: 8px 16px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  border: 1px solid var(--color-hairline);
+  transition: all 150ms;
+}
+
+.filter-chip:hover {
+  background-color: var(--color-soft-cloud);
+}
+
+.filter-chip-active {
+  background-color: var(--color-ink);
+  color: var(--color-on-primary);
+  border-color: var(--color-ink);
+}
+
+.product-card {
+  background-color: var(--color-canvas);
+  border-radius: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.product-card-image {
+  aspect-ratio: 1 / 1;
+  background-color: var(--color-soft-cloud);
+  overflow: hidden;
+}
+
+.swatch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(202, 202, 203, 0.5);
+}
+
+.swatch-dot-active {
+  box-shadow: 0 0 0 2px var(--color-ink), 0 0 0 4px white;
+}
+
+.badge-promo {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  border: 1px solid var(--color-hairline);
+}
+
+.badge-sale {
+  color: var(--color-sale);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.badge-confidence {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.badge-confidence-high {
+  background-color: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.badge-confidence-medium {
+  background-color: var(--color-warning-light);
+  color: var(--color-warning);
+}
+
+.badge-confidence-low {
+  background-color: var(--color-error-light);
+  color: var(--color-error);
+}
+
+.badge-confidence-insufficient {
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-500);
+}
+
+.search-pill-focused {
+  background-color: var(--color-canvas);
+  box-shadow: 0 0 0 2px var(--color-ink), 0 0 0 4px var(--color-soft-cloud);
+}
+
+.divider-hairline {
+  border-top: 1px solid var(--color-hairline);
+}
+
+.divider-section {
+  border-top: 1px solid var(--color-hairline);
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+.sticky-bar-shadow {
+  box-shadow: inset 0 -1px 0 #e5e5e5;
+}
+
+.skeleton {
+  background-color: var(--color-soft-cloud);
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.section-gap {
+  margin-top: 48px;
+  margin-bottom: 48px;
+}
+
+.section-gap-top {
+  margin-top: 48px;
+}
+
+.section-gap-bottom {
+  margin-bottom: 48px;
+}
+
+.focus-visible-ring {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-ink), 0 0 0 4px var(--color-canvas);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.7s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.4s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.delay-1 { animation-delay: 100ms; }
+.delay-2 { animation-delay: 200ms; }
+.delay-3 { animation-delay: 300ms; }
+.delay-4 { animation-delay: 400ms; }
+.delay-5 { animation-delay: 500ms; }
+.delay-6 { animation-delay: 600ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
